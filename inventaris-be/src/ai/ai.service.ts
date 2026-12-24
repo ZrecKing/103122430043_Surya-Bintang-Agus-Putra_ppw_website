@@ -27,7 +27,8 @@ export class AiService {
     private readonly prisma: PrismaService,
   ) {
     this.apiKey = this.config.get<string>('GEMINI_API_KEY')?.trim() || undefined;
-    this.model = this.config.get<string>('GEMINI_MODEL') ?? 'gemini-2.5-flash';
+    this.model =
+      this.config.get<string>('GEMINI_MODEL') ?? 'gemini-3.1-flash-lite';
   }
 
   async parseProduct(text: string): Promise<ParsedProduct> {

@@ -39,7 +39,7 @@ describe('AiService', () => {
     };
     configValues = {
       GEMINI_API_KEY: 'test-gemini-key',
-      GEMINI_MODEL: 'gemini-2.5-flash',
+      GEMINI_MODEL: 'gemini-3.1-flash-lite',
     };
     fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
@@ -93,7 +93,7 @@ describe('AiService', () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toContain('gemini-2.5-flash:generateContent');
+    expect(url).toContain('gemini-3.1-flash-lite:generateContent');
     expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe(
       'test-gemini-key',
     );

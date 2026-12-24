@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // koneksi pooled (Neon) — dipakai Prisma Client saat berjalan
+  directUrl = env("DIRECT_URL")   // koneksi langsung — dipakai perintah prisma migrate
 }
 
 model Category {
@@ -30,6 +31,8 @@ model Product {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  @@index([categoryId]) // dipakai filter ?categoryId=, count per kategori, relasi
+  @@index([createdAt]) // dipakai ORDER BY createdAt DESC (default daftar produk)
   @@map("products")
 }
 

@@ -128,3 +128,12 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "budi@example.com", "password": "salah-total" }
+
+### --- AI GEMINI (MODUL 13) ---
+
+### 19. Parse produk dari bahasa natural (butuh token + GEMINI_API_KEY di .env)
+POST {{baseUrl}}/ai/parse-product
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "text": "Tambah Indomie Goreng SKU IND-01 harga 3500 stok 40 batas menipis 10 kategori Makanan, mie instan goreng" }

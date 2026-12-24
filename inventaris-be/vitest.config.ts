@@ -8,5 +8,14 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.spec.ts'],
+    coverage: {
+      provider: 'v8',
+      // Padanan collectCoverageFrom di Jest: hitung semua file di src/,
+      // termasuk yang belum pernah di-import oleh test
+      include: ['src/**/*.ts'],
+      exclude: ['src/**/*.spec.ts'],
+      reporter: ['text', 'html'],
+      reportsDirectory: './coverage',
+    },
   },
 });

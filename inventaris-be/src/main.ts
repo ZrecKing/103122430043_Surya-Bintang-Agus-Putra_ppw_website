@@ -8,7 +8,16 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.use(helmet());
-  app.enableCors({ origin: 'http://localhost:5173' });
+
+  // Asal yang diizinkan dibaca dari env. Boleh lebih dari satu, dipisah koma.
+  // Lokal: "http://localhost:5173". Produksi: domain Vercel.
+  const corsOrigin = process.env.CORS_ORIGIN?.split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+  app.enableCors({
+    origin: corsOrigin?.length ? corsOrigin : 'http://localhost:5173',
+  });
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -18,6 +27,8 @@ async function bootstrap() {
   );
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  await app.listen(3001);
+  // Render (dan platform lain) menyuntikkan PORT lewat environment variable.
+  const port = process.env.PORT ?? 3001;
+  await app.listen(port);
 }
 void bootstrap();
